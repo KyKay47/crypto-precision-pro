@@ -22,7 +22,6 @@ android {
         targetSdk appTargetSdkVersion
         versionCode 1
         versionName "1.0"
-        buildConfig true
         def tdKey = System.getenv("TWELVE_DATA_API_KEY") ?: ""
         buildConfigField "String", "TWELVE_DATA_API_KEY", "\"${tdKey}\""
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
