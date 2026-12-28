@@ -14,13 +14,13 @@ import com.ferhatozcelik.jetpackcomposetemplate.navigation.NavGraph
 import com.ferhatozcelik.jetpackcomposetemplate.ui.theme.MyApplicationTheme
 import dagger.hilt.android.AndroidEntryPoint
 
-const val BTC_API_URL = "https://api.twelvedata.com/time_series?symbol=BTC/USD&interval=1min&apikey=YOUR_KEY"
+const val BTC_API_URL = "https://api.twelvedata.com/time_series?symbol=BTC/USD&interval=1min"
 
 @AndroidEntryPoint
 class MainActivity : ComponentActivity() {
 
     private val requestNotificationPermission =
-        registerForActivityResult(ActivityResultContracts.RequestPermission()) { }
+        registerForActivityResult(ActivityResultContracts.RequestPermission()) { _ -> }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -31,6 +31,8 @@ class MainActivity : ComponentActivity() {
         ) {
             requestNotificationPermission.launch(Manifest.permission.POST_NOTIFICATIONS)
         }
+
+        scheduleConfluenceChecks(this)
 
         setContent {
             MyApplicationTheme {
