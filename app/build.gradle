@@ -59,9 +59,10 @@ android {
 
 dependencies {
 
-    // Kotlin
+    // Kotlin & Coroutines
     implementation(libs.kotlin.stdlib)
     implementation(libs.core.ktx)
+    implementation(libs.kotlinx.coroutines.android)
 
     // Compose
     implementation(libs.activity.compose)
@@ -74,6 +75,11 @@ dependencies {
     // Hilt
     implementation(libs.hilt.android)
     ksp(libs.hilt.compiler)
+
+    // Room
+    implementation(libs.room.runtime)
+    implementation(libs.room.ktx)
+    ksp(libs.room.compiler)
 
     // Networking
     implementation(libs.retrofit)
